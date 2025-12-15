@@ -1,0 +1,240 @@
+:root {
+  --bg: #f8fafc;
+  --bg-soft: #eef6ff;
+  --text: #1f2937;
+  --muted: #64748b;
+
+  /* Accent colors */
+  --blue: #e0f2fe;
+  --green: #ecfdf5;
+  --blue-dark: #0284c7;
+  --green-dark: #059669;
+
+  --primary: #0f172a;
+  --card: #ffffff;
+  --border: #e5e7eb;
+  --maxw: 1000px;
+
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(180deg, #ffffff 0%, var(--bg-soft) 100%);
+  color: var(--text);
+  line-height: 1.75;
+}
+
+/* ---------- Layout ---------- */
+.container {
+  max-width: var(--maxw);
+  margin: 60px auto;
+  padding: 20px;
+}
+
+/* ---------- Header ---------- */
+header {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+  padding: 32px;
+  background: linear-gradient(135deg, var(--blue), var(--green));
+  border-radius: 22px;
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.07);
+}
+
+/* Profile Image */
+.avatar {
+  width: 120px;
+  height: 145px;
+  border-radius: 14px;
+  object-fit: cover;
+  border: 3px solid #ffffff;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.15);
+}
+
+/* Name */
+header h1 {
+  margin: 0;
+  font-size: 30px;
+  color: var(--primary);
+}
+
+.lead {
+  margin: 10px 0 14px;
+  color: #334155;
+  max-width: 650px;
+}
+
+/* ---------- Navigation ---------- */
+nav a {
+  margin-right: 14px;
+  text-decoration: none;
+  color: var(--primary);
+  font-weight: 600;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.65);
+  transition: all 0.3s ease;
+}
+
+nav a:hover {
+  background: #ffffff;
+  color: var(--blue-dark);
+  box-shadow: 0 8px 18px rgba(2, 132, 199, 0.25);
+}
+
+/* ---------- Main Content ---------- */
+.row {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 32px;
+  margin-top: 50px;
+}
+
+/* ---------- Cards ---------- */
+.card {
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #f8fafc 100%
+  );
+  padding: 22px;
+  border-radius: 18px;
+  margin-bottom: 24px;
+  border: 1px solid var(--border);
+  box-shadow:
+    0 10px 25px rgba(0, 0, 0, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+
+/* Accent line */
+.card::before {
+  content: "";
+  position: absolute;
+  top: 20px;
+  left: 0;
+  width: 5px;
+  height: calc(100% - 40px);
+  background: linear-gradient(
+    to bottom,
+    var(--blue-dark),
+    var(--green-dark)
+  );
+  border-radius: 0 6px 6px 0;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 26px 52px rgba(0, 0, 0, 0.08);
+}
+
+.card h2 {
+  margin-top: 0;
+  margin-bottom: 18px;
+  font-size: 21px;
+  color: var(--primary);
+  padding-left: 12px;
+}
+
+/* ---------- Skills ---------- */
+.skills {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.skills li {
+  background: linear-gradient(135deg, var(--blue), var(--green));
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  font-size: 14px;
+  font-weight: 600;
+  color: #065f46;
+  transition: all 0.3s ease;
+}
+
+.skills li:hover {
+  background: linear-gradient(135deg, var(--blue-dark), var(--green-dark));
+  color: #ffffff;
+  transform: translateY(-3px);
+}
+
+/* ---------- Projects ---------- */
+.project h3 {
+  margin-bottom: 6px;
+  font-size: 17px;
+  color: var(--primary);
+}
+
+.meta {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, var(--blue-dark), var(--green-dark));
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(5, 150, 105, 0.35);
+}
+
+/* ---------- Contact Form ---------- */
+input,
+textarea {
+  width: 100%;
+  padding: 13px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  font-size: 14px;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--blue-dark);
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.18);
+}
+
+/* ---------- Footer ---------- */
+footer {
+  text-align: center;
+  margin-top: 50px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+
+  header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  nav {
+    margin-top: 18px;
+  }
+}
